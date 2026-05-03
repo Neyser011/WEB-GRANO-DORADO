@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservas | Grano Dorado</title>
+    <meta name="description" content="Reserva tu mesa en Grano Dorado. Disfruta de un ambiente cálido y de la mejor gastronomía local.">
+    <link rel="stylesheet" href="estilos.css?v=4">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .reservas-container {
+            padding: 10rem 0 6rem;
+            background-color: rgba(7, 14, 28, 0.98);
+            min-height: 100vh;
+        }
+
+        .reservas-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        @media (max-width: 992px) {
+            .reservas-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .reservation-form-card {
+            background: #FFFFFF;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: #4A5568;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-control {
+            width: 100%;
+            background: #F7FAFC;
+            border: 1px solid #E2E8F0;
+            color: #0b1528;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: #FFFFFF;
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+        }
+
+        .form-control::placeholder {
+            color: #A0AEC0;
+        }
+
+        select.form-control option {
+            background: #FFF;
+            color: #0b1528;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--accent);
+            color: #0b1528;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+            background: #FFF;
+        }
+
+        .reservas-info h2 {
+            font-family: var(--font-cursive);
+            font-size: 4rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-weight: 400;
+        }
+
+        .reservas-info h3 {
+            font-family: var(--font-sans);
+            font-size: 2.5rem;
+            color: #FFF;
+            margin-bottom: 2rem;
+            line-height: 1.2;
+        }
+
+        .reservas-info p {
+            color: #A0AEC0;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+        }
+
+        .info-list {
+            list-style: none;
+        }
+
+        .info-list li {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #FFF;
+            font-size: 1.1rem;
+        }
+
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body class="loading">
+
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="preloader-content">
+            <img src="imagenes/granos.png" class="custom-logo logo-icon-large" alt="Grano Dorado Logo">
+            <h1 class="preloader-text">Grano Dorado</h1>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar" style="background: rgba(250, 249, 246, 0.95); box-shadow: 0 2px 20px rgba(0,0,0,0.05);">
+        <div class="nav-wrapper">
+            <a href="index.html" class="brand">
+                <div class="brand-logo-container" style="color: #0b1528;">
+                    <img src="imagenes/granos.png" class="custom-logo nav-logo" style="filter: brightness(0) saturate(100%) invert(7%) sepia(21%) saturate(2891%) hue-rotate(190deg) brightness(97%) contrast(100%);" alt="Logo">
+                    <span class="brand-text" style="color: #0b1528;">Grano Dorado</span>
+                </div>
+            </a>
+            <div class="nav-links">
+                <a href="index.html#experiencia" class="hover-underline" style="color: #0b1528;">Nuestra Esencia</a>
+                <a href="carta.html" class="hover-underline" style="color: #0b1528;">La Carta</a>
+                <a href="index.html#contacto" class="hover-underline" style="color: #0b1528;">Contacto</a>
+            </div>
+            <a href="reservas.html" class="btn-reservar" style="background: #0b1528; color: #FFF; border: 1px solid #0b1528;">
+                <span data-text="Reservar">Reservar</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Reservas Section -->
+    <section class="reservas-container">
+        <div class="container">
+            <div class="reservas-grid">
+                
+                <!-- Left: Info -->
+                <div class="reservas-info fade-up">
+                    <h2>Te esperamos</h2>
+                    <h3>Reserva tu<br>Mesa Perfecta</h3>
+                    <p>Asegura tu lugar en Grano Dorado para disfrutar de nuestra gastronomía local, postres artesanales y el mejor café de especialidad. Ya sea para un desayuno tranquilo, un almuerzo de negocios o una cita romántica, tenemos el ambiente ideal para ti.</p>
+                    
+                    <ul class="info-list">
+                        <li>
+                            <div class="info-icon"><i class="fa-solid fa-clock"></i></div>
+                            <div>
+                                <strong>Horario de Atención</strong><br>
+                                <span style="color: #A0AEC0; font-size: 0.95rem;">Lunes a Viernes: 8:00 AM - 10:00 PM<br>Fines de semana: 9:00 AM - 11:00 PM</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+                            <div>
+                                <strong>Llámanos Directamente</strong><br>
+                                <span style="color: #A0AEC0; font-size: 0.95rem;">+51 922 029 314</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                            <div>
+                                <strong>Nuestra Ubicación</strong><br>
+                                <span style="color: #A0AEC0; font-size: 0.95rem;">Calle Schell 371, Miraflores, Lima</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Right: Form -->
+                <div class="reservation-form-card fade-up delay-1">
+                    <form action="#" method="POST" onsubmit="event.preventDefault(); alert('¡Gracias! Tu solicitud de reserva ha sido enviada. Te contactaremos en breve para confirmar.');">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                            <div class="form-group">
+                                <label for="name">Nombre Completo</label>
+                                <input type="text" id="name" class="form-control" placeholder="Ej. Juan Pérez" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Teléfono / Celular</label>
+                                <input type="tel" id="phone" class="form-control" placeholder="Tu número de contacto" required>
+                            </div>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                            <div class="form-group">
+                                <label for="date">Fecha</label>
+                                <input type="date" id="date" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="time">Hora</label>
+                                <input type="time" id="time" class="form-control" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="guests">Número de Personas</label>
+                            <select id="guests" class="form-control" required>
+                                <option value="" disabled selected>Selecciona cantidad...</option>
+                                <option value="1">1 Persona</option>
+                                <option value="2">2 Personas</option>
+                                <option value="3">3 Personas</option>
+                                <option value="4">4 Personas</option>
+                                <option value="5">5 Personas</option>
+                                <option value="6+">6 o más Personas</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Peticiones Especiales (Opcional)</label>
+                            <textarea id="message" class="form-control" placeholder="¿Celebras un cumpleaños? ¿Vienes con mascotas? Cuéntanos..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-submit">Confirmar Reserva</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Light Luxe Footer (Contacto) -->
+    <footer class="footer-light" id="contacto">
+        <div class="container relative z-10">
+            <div class="footer-top">
+                <div class="footer-brand fade-up">
+                    <div class="brand-logo-container-dark">
+                        <img src="imagenes/granos.png" class="custom-logo footer-logo" alt="Logo">
+                        <span class="brand-text-dark">Grano Dorado</span>
+                    </div>
+                    <p class="footer-desc-dark">Gastronomía local con sabor de casa, donde cada café es una historia y cada postre un recuerdo inolvidable.</p>
+                    <div class="social-icons-dark">
+                        <a href="https://www.instagram.com/granodorado_/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://wa.me/51922029314" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="#" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links-dark fade-up delay-1">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="index.html#inicio"><i class="fa-solid fa-chevron-right"></i> Inicio</a></li>
+                        <li><a href="index.html#experiencia"><i class="fa-solid fa-chevron-right"></i> Nuestra Esencia</a></li>
+                        <li><a href="carta.html"><i class="fa-solid fa-chevron-right"></i> La Carta</a></li>
+                        <li><a href="reservas.html"><i class="fa-solid fa-chevron-right"></i> Reservas</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact-dark fade-up delay-2">
+                    <h4>Visítanos</h4>
+                    <ul class="contact-info-list-dark">
+                        <li>
+                            <div class="contact-icon-dark"><i class="fa-solid fa-location-dot"></i></div>
+                            <span>Calle Schell 371, Miraflores, Lima</span>
+                        </li>
+                        <li>
+                            <div class="contact-icon-dark"><i class="fa-solid fa-phone"></i></div>
+                            <span>+51 922 029 314</span>
+                        </li>
+                        <li>
+                            <div class="contact-icon-dark"><i class="fa-solid fa-clock"></i></div>
+                            <span>Lun - Vie: 8am - 10pm<br>Sáb - Dom: 9am - 11pm</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom-dark">
+                <p>&copy; 2026 Grano Dorado Café Restaurante. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

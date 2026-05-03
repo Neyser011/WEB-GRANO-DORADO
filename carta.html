@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Carta | Grano Dorado</title>
+    <meta name="description" content="Nuestra carta. Gastronomía local, postres y cafés de especialidad.">
+    <link rel="stylesheet" href="estilos.css?v=4">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* FINE DINING EDITORIAL AESTHETIC */
+        body.menu-page {
+            background-color: #FAF9F6;
+            color: #0b1528;
+        }
+        
+        .menu-hero {
+            position: relative;
+            height: 50vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background-color: #0b1528;
+        }
+        
+        .menu-hero img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.35;
+        }
+
+        .menu-hero h1 {
+            position: relative;
+            z-index: 2;
+            color: #FAF9F6;
+            font-family: var(--font-cursive);
+            font-size: clamp(4rem, 8vw, 6rem);
+            font-weight: 400;
+            margin: 0;
+        }
+        
+        .menu-hero p {
+            position: relative;
+            z-index: 2;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            font-weight: 600;
+        }
+
+        .menu-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+            background: #FAF9F6;
+        }
+
+        .menu-category-title {
+            text-align: center;
+            font-family: var(--font-sans);
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #0b1528;
+            margin-top: 4rem;
+            margin-bottom: 4rem;
+            font-weight: 700;
+        }
+
+        .menu-category-title span {
+            display: block;
+            font-family: var(--font-cursive);
+            color: var(--accent);
+            font-size: 2.5rem;
+            text-transform: none;
+            letter-spacing: 0;
+            margin-top: -10px;
+            font-weight: 400;
+        }
+
+        .fine-menu-item {
+            margin-bottom: 2.5rem;
+        }
+
+        .fine-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            position: relative;
+        }
+
+        .fine-item-name {
+            font-family: var(--font-sans);
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #0b1528;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background-color: #FAF9F6;
+            padding-right: 10px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .fine-item-dots {
+            flex-grow: 1;
+            border-bottom: 2px dotted #CBD5E0;
+            margin: 0 10px;
+            position: relative;
+            top: -4px;
+        }
+
+        .fine-item-price {
+            font-family: var(--font-sans);
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #0b1528;
+            background-color: #FAF9F6;
+            padding-left: 10px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .fine-item-desc {
+            font-size: 0.95rem;
+            color: #4a5568;
+            margin-top: 0.5rem;
+            line-height: 1.6;
+            max-width: 85%;
+        }
+
+        .editorial-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin: 5rem 0;
+        }
+
+        .editorial-gallery img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 4px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            transition: transform 0.5s ease;
+        }
+
+        .editorial-gallery img:hover {
+            transform: scale(1.03);
+        }
+
+        @media (max-width: 768px) {
+            .editorial-gallery {
+                grid-template-columns: 1fr;
+            }
+            .editorial-gallery img {
+                height: 300px;
+            }
+            .fine-item-dots {
+                display: none;
+            }
+            .fine-item-header {
+                flex-direction: column;
+            }
+            .fine-item-price {
+                padding-left: 0;
+                margin-top: 5px;
+                color: var(--accent);
+            }
+        }
+    </style>
+</head>
+<body class="loading menu-page">
+
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="preloader-content">
+            <img src="imagenes/granos.png" class="custom-logo logo-icon-large" alt="Grano Dorado Logo">
+            <h1 class="preloader-text">Grano Dorado</h1>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar" style="background: rgba(250, 249, 246, 0.95); box-shadow: 0 2px 20px rgba(0,0,0,0.05);">
+        <div class="nav-wrapper">
+            <a href="index.html" class="brand">
+                <div class="brand-logo-container" style="color: #0b1528;">
+                    <img src="imagenes/granos.png" class="custom-logo nav-logo" style="filter: brightness(0) saturate(100%) invert(7%) sepia(21%) saturate(2891%) hue-rotate(190deg) brightness(97%) contrast(100%);" alt="Logo">
+                    <span class="brand-text" style="color: #0b1528;">Grano Dorado</span>
+                </div>
+            </a>
+            <div class="nav-links">
+                <a href="index.html#experiencia" class="hover-underline" style="color: #0b1528;">Nuestra Esencia</a>
+                <a href="carta.html" class="hover-underline active" style="color: #0b1528;">La Carta</a>
+                <a href="index.html#contacto" class="hover-underline" style="color: #0b1528;">Contacto</a>
+            </div>
+            <a href="reservas.html" class="btn-reservar" style="background: #0b1528; color: #FFF; border: 1px solid #0b1528;">
+                <span data-text="Reservar">Reservar</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="menu-hero">
+        <img src="imagenes/COMIDA 01.png" alt="Nuestra Carta Grano Dorado" style="object-position: center 60%;">
+        <div style="position: relative; z-index: 2; text-align: center; margin-top: 8rem; width: 100%;">
+            <h1 class="fade-up">Nuestra Carta</h1>
+            <p class="fade-up delay-1">Tradición & Vanguardia</p>
+        </div>
+    </section>
+
+    <!-- Menu Content -->
+    <section class="menu-container">
+        
+        <!-- CATEGORY: CAFÉ -->
+        <h2 class="menu-category-title fade-up">Cafés <span>de Especialidad</span></h2>
+        
+        <div class="fine-menu-item fade-up delay-1">
+            <div class="fine-item-header">
+                <div class="fine-item-name">Espresso Doble</div>
+                <div class="fine-item-dots"></div>
+                <div class="fine-item-price">S/ 8.00</div>
+            </div>
+            <p class="fine-item-desc">Extracción perfecta de nuestros mejores granos con notas a chocolate oscuro y avellana tostada.</p>
+        </div>
+
+        <div class="fine-menu-item fade-up delay-1">
+            <div class="fine-item-header">
+                <div class="fine-item-name">Cappuccino Clásico</div>
+                <div class="fine-item-dots"></div>
+                <div class="fine-item-price">S/ 12.00</div>
+            </div>
+            <p class="fine-item-desc">Un tercio de espresso, un tercio de leche vaporizada y sedosa espuma de la casa.</p>
+        </div>
+
+        <div class="fine-menu-item fade-up delay-1">
+            <div class="fine-item-header">
+                <div class="fine-item-name">Latte Macchiato Caramel</div>
+                <div class="fine-item-dots"></div>
+                <div class="fine-item-price">S/ 14.00</div>
+            </div>
+            <p class="fine-item-desc">Leche suave manchada con espresso intenso y un toque de caramelo artesanal.</p>
+        </div>
+
+        <!-- IMAGE GALLERY -->
+        <div class="editorial-gallery fade-up">
+            <img src="imagenes/COMIDA 02.png" alt="Postre 1">
+            <img src="imagenes/COMIDA 03.png" alt="Postre 2">
+            <img src="imagenes/COMIDA 04.png" alt="Postre 3">
+        </div>
+
+        <!-- CATEGORY: POSTRES -->
+        <h2 class="menu-category-title fade-up">Repostería <span>Artesanal</span></h2>
+        
+        <div class="fine-menu-item fade-up delay-1">
+            <div class="fine-item-header">
+                <div class="fine-item-name">Tarta de Queso Vasca</div>
+                <div class="fine-item-dots"></div>
+                <div class="fine-item-price">S/ 18.00</div>
+            </div>
+            <p class="fine-item-desc">Extra cremosa por dentro con una costra dorada y tostada por fuera. Receta original.</p>
+        </div>
+
+        <div class="fine-menu-item fade-up delay-1">
+            <div class="fine-item-header">
+                <div class="fine-item-name">Volcán de Chocolate</div>
+                <div class="fine-item-dots"></div>
+                <div class="fine-item-price">S/ 16.00</div>
+            </div>
+            <p class="fine-item-desc">Chocolate peruano al 70% con un corazón líquido, acompañado de helado de vainilla natural.</p>
+        </div>
+
+        <div class="fine-menu-item fade-up delay-1">
+            <div class="fine-item-header">
+                <div class="fine-item-name">Red Velvet Premium</div>
+                <div class="fine-item-dots"></div>
+                <div class="fine-item-price">S/ 15.00</div>
+            </div>
+            <p class="fine-item-desc">Bizcocho suave y húmedo con frosting de queso crema coronado con toques cítricos.</p>
+        </div>
+
+        <!-- CATEGORY: BRUNCH -->
+        <h2 class="menu-category-title fade-up" style="margin-top: 5rem;">Brunch <span>& Salados</span></h2>
+        
+        <div class="fine-menu-item fade-up delay-1">
+            <div class="fine-item-header">
+                <div class="fine-item-name">Tostada Francesa Grano Dorado</div>
+                <div class="fine-item-dots"></div>
+                <div class="fine-item-price">S/ 22.00</div>
+            </div>
+            <p class="fine-item-desc">Pan brioche artesanal bañado, con frutos rojos de estación, miel de maple y crema batida.</p>
+        </div>
+
+        <div class="fine-menu-item fade-up delay-1">
+            <div class="fine-item-header">
+                <div class="fine-item-name">Sándwich Caprese</div>
+                <div class="fine-item-dots"></div>
+                <div class="fine-item-price">S/ 19.00</div>
+            </div>
+            <p class="fine-item-desc">Mozzarella fresca, tomates asados y pesto rústico servido en pan ciabatta crocante.</p>
+        </div>
+
+    </section>
+
+    <!-- Light Luxe Footer (Contacto) -->
+    <footer class="footer-light" id="contacto">
+        <div class="container relative z-10">
+            <div class="footer-top">
+                <div class="footer-brand fade-up">
+                    <div class="brand-logo-container-dark">
+                        <img src="imagenes/granos.png" class="custom-logo footer-logo" alt="Logo">
+                        <span class="brand-text-dark">Grano Dorado</span>
+                    </div>
+                    <p class="footer-desc-dark">Gastronomía local con sabor de casa, donde cada café es una historia y cada postre un recuerdo inolvidable.</p>
+                    <div class="social-icons-dark">
+                        <a href="https://www.instagram.com/granodorado_/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://wa.me/51922029314" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="#" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links-dark fade-up delay-1">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="index.html#inicio"><i class="fa-solid fa-chevron-right"></i> Inicio</a></li>
+                        <li><a href="index.html#experiencia"><i class="fa-solid fa-chevron-right"></i> Nuestra Esencia</a></li>
+                        <li><a href="carta.html"><i class="fa-solid fa-chevron-right"></i> La Carta</a></li>
+                        <li><a href="reservas.html"><i class="fa-solid fa-chevron-right"></i> Reservas</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact-dark fade-up delay-2">
+                    <h4>Visítanos</h4>
+                    <ul class="contact-info-list-dark">
+                        <li>
+                            <div class="contact-icon-dark"><i class="fa-solid fa-location-dot"></i></div>
+                            <span>Calle Schell 371, Miraflores, Lima</span>
+                        </li>
+                        <li>
+                            <div class="contact-icon-dark"><i class="fa-solid fa-phone"></i></div>
+                            <span>+51 922 029 314</span>
+                        </li>
+                        <li>
+                            <div class="contact-icon-dark"><i class="fa-solid fa-clock"></i></div>
+                            <span>Lun - Vie: 8am - 10pm<br>Sáb - Dom: 9am - 11pm</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom-dark">
+                <p>&copy; 2026 Grano Dorado Café Restaurante. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
